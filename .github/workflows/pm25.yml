@@ -1,0 +1,17 @@
+name: PM2.5 Broadcast 18:00
+on:
+  schedule:
+    - cron: "0 11 * * *"   # 11:00 UTC = 18:00 เวลาไทย
+  workflow_dispatch:        # ให้กดรันเองเพื่อทดสอบได้
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python bot.py
+        env:
+          LINE_ACCESS_TOKEN: ${{ secrets.LINE_ACCESS_TOKEN }}
